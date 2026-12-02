@@ -9,7 +9,7 @@ from mcp_server.db import (
 )
 
 
-mcp = FastMCP("MCP Server ACL")
+mcp = FastMCP("MCP Server Jarvis")
 
 @mcp.tool(name="create_task", description="tool with purpose of creating new tasks")
 def create_task(title:str, priority:str="medium", description:str="") -> dict:
