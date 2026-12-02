@@ -18,7 +18,7 @@ def create_task(title:str, priority:str="medium", description:str="") -> dict:
     
     """
     task_id = str(uuid4())
-    status = "to do"
+    status = "todo"
     
     task = {"task_id": task_id, "title": title, 
             "description": description, 
@@ -29,10 +29,25 @@ def create_task(title:str, priority:str="medium", description:str="") -> dict:
     
     return task
 
-#@mcp.tool(name="", description="")
+@mcp.tool(name="list_tasks", description="this tool provide all the list of tasks on our database")
+def list_tasks() -> list[dict]:
+    """
+    This function return all the tasks in our database
+    """
+    return get_all_tasks()
+    
 
+@mcp.tool(name="update_task_status", description="this tool will update a task status based on its id")
+def update_task_status(task_id:str, status:Literal["todo", "in progress", "done"]) -> dict:
+    """
+    This function will update status of a specific task based on its id  
+    """
+    
+    return update_task_status_in_db(task_id, status)
+    
+    
 
-#@mcp.tool(name="", description="")
+    
 
 if __name__ == '__main__':
     mcp.run(transport="http", port=8000)
